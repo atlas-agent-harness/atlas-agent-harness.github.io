@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Set up an Atlas project</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#192f26;font:18px/1.55 "Source Sans 3",system-ui,sans-serif}main,header{width:min(720px,90%);margin:auto}header{padding:1.6rem 0;border-bottom:1px solid #aeb9aa;font-weight:700}main{padding:clamp(2rem,7vw,5rem) 0}h1{font:normal clamp(3rem,8vw,5.1rem)/1 Georgia,serif;letter-spacing:-.05em;margin:0}blockquote{margin:2rem 0 1rem;padding:1.4rem;background:#e4ebdf;border-left:4px solid #376849}a{color:#205137}button{font:inherit;background:#234d36;color:white;border:0;border-radius:4px;padding:.5rem 1rem;cursor:pointer}footer{margin-top:3rem;border-top:1px solid #aeb9aa;padding-top:1rem}
+</style>
+<header>Atlas Agent Harness</header><main><h1>Set up a project</h1>
+<p>Open Codex on the machine where you want to work. Give it this prompt.</p>
+<blockquote id="prompt">Read https://atlas-agent-harness.github.io/setup/v1/atlas-project-bootstrap/SKILL.md and use it to set up my Atlas project. Ask which repositories to create or attach, which organization owns each one, and where I want the workspace. Show me the destinations, then provision and verify the project once I approve.</blockquote>
+<button id="copy" hidden>Copy prompt</button><span id="status" role="status"></span>
+<p>You’ll need Git, Python 3.11+, GitHub CLI, and a GitHub login with access to the private Atlas harness and design repositories and permission to create the requested repos.</p>
+<footer><a href="/setup/v1/atlas-project-bootstrap/SKILL.md">Read the starter skill</a> · <a href="https://github.com/atlas-agent-harness/atlas-agent-harness.github.io">View source</a></footer></main>
+<script>const button=document.querySelector('#copy');if(navigator.clipboard){button.hidden=false;button.onclick=async()=>{try{await navigator.clipboard.writeText(document.querySelector('#prompt').textContent);document.querySelector('#status').textContent=' Copied.'}catch{document.querySelector('#status').textContent=' Select and copy the prompt above.'}}}</script></html>
