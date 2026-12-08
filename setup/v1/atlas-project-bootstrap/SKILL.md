@@ -5,12 +5,17 @@ description: Bootstrap an Atlas project on GitHub from a fresh machine, create p
 
 ## Collect the project choices
 
-Use details already supplied. Ask one short batch of questions for missing choices:
+If the user has not identified the project, your entire first reply is:
 
-- What project and local workspace path? What is the workspace root OWNER/NAME? Suggest OWNER/project-name-ws and a new directory of the same name.
-- Which GitHub login and Git commit identity should this session use? Which owners hold the wiki and telemetry? Default to ROOT-knowledge and ROOT-telemetry, where ROOT is the full workspace slug. Accept independent OWNER/NAME values.
-- Which product repos should be created or attached? For each record create/existing, full OWNER/NAME and a unique simple checkout name under repos/. For a new single-product project suggest a private OWNER/project-name repo. Ask whether shared engineering knowledge is wanted in addition to the project's wiki.
-- Is the request for a preview, creation, recovery, or checkout of an existing workspace? Confirm the exact destinations before publication if the user has not already authorized them. Use private visibility for new project repos. Keep all role slugs distinct.
+> What project would you like to set up with Atlas?
+
+End the turn and wait. Use the user's words to identify the project. Never infer its name from the current directory. If the project is already clear, start with the next missing choice.
+
+During discovery, send only one short question per turn. Wait for the answer before choosing the next question. Skip every detail the user has already supplied, including details volunteered in response to a different question. Omit preambles, process explanations, tables and questionnaires during discovery.
+
+Track the following privately as the conversation progresses. Establish the workspace destination and its full GitHub slug. For each product, resolve whether to create or attach it, its OWNER/NAME and its checkout under repos/. Use the repo name for the checkout unless it collides or the user requests another name. Resolve each repo owner independently. The proposed private wiki and telemetry defaults are the full workspace slug with -knowledge and -telemetry appended. Show defaults in the destination summary so the user can change them. Keep role slugs distinct. Resolve ambiguous identity or recovery choices one at a time when relevant. Include shared engineering knowledge when requested.
+
+Once the destinations are known, show one combined summary with the absolute workspace path, each full OWNER/NAME, its create or attach action, visibility for new repos, and local checkout paths. For setup, finish with “Should I proceed with these destinations?” and wait for explicit approval of that summary. If a destination changes, show the revised summary and wait again. For a preview request, stop after the summary. Only begin provisioning or attaching after approval, then verify the workspace as described below.
 
 ## Prepare the host
 
