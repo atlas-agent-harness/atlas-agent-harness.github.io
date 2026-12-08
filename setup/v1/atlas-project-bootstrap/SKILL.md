@@ -1,6 +1,6 @@
 ---
 name: atlas-project-bootstrap
-description: Bootstrap an Atlas project on GitHub from a fresh machine, create private project repositories across organizations, attach existing product repositories, or resume and verify a workspace.
+description: Bootstrap an Atlas project on GitHub from a fresh machine, create private project repositories across organizations, attach existing product repositories, or resume and verify a workspace. For an unnamed project, immediately reply only “What project would you like to set up with Atlas?” and wait. Defer tool calls and progress updates until after that turn.
 ---
 
 ## Collect the project choices
@@ -26,7 +26,7 @@ Clone these two private HTTPS origins into a fresh temporary tools directory. Ch
 | Checkout | Origin | Commit |
 |---|---|---|
 | harness | https://github.com/atlas-agent-harness/harness.git | c0b3c072f25e52884e98db489b1decb844256571 |
-| design | https://github.com/atlas-agent-harness/harness-design.git | 3a3fd40f8e59a82cc1cdf6c4d35e20d4a31d35a6 |
+| design | https://github.com/atlas-agent-harness/harness-design.git | 1c2e008f733110cedad666bd35a190a45eeb9f22 |
 
 Use authenticated Git HTTPS clones so the harness origin recorded in the workspace is portable. For existing workspace checkout skip these bootstrap tools and use the controller pinned by that workspace.
 
