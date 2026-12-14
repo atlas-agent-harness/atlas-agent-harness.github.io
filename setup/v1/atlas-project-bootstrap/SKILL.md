@@ -31,8 +31,8 @@ Clone these two private HTTPS origins into a fresh temporary tools directory. Ch
 
 | Checkout | Origin | Commit |
 |---|---|---|
-| harness | https://github.com/atlas-agent-harness/harness.git | 46ff64dfdf9bcb39d737537d96b6a9cd89023f32 |
-| design | https://github.com/atlas-agent-harness/harness-design.git | 9ceb2a917dc806ad6b9c31a320a6c84154ce8b5b |
+| harness | https://github.com/atlas-agent-harness/harness.git | d1e55aa3420693145232be0b81a2ed8623d9241f |
+| design | https://github.com/atlas-agent-harness/harness-design.git | 3b6e855f57b5139ed08b4a8fc2f3d5e717fa3f60 |
 
 Use authenticated Git HTTPS clones so the harness origin recorded in the workspace is portable. For existing workspace checkout skip these bootstrap tools and use the controller pinned by that workspace.
 
@@ -60,3 +60,5 @@ For an existing workspace, clone the specified root recursively into its chosen 
 For new workspaces the product flags seed or attach the products and publish the pins with the workspace. Do not create the same products a second time. For an existing workspace with an explicitly approved additional product, preserve local edits, verify its origin, register the new checkout, inspect the staged pin and publish that change independently.
 
 Verify publication by recursively cloning the workspace root into a fresh temp directory, running telemetry attach and doctor there, and comparing component pins and origins. Report actual paths, repos, published revisions, and any failed steps. For daily work launch tools/code-harness-v2/atlas-harness agent in the original workspace. Have the operator review the hook in /hooks and submit a prompt before verifying live capture with doctor --session "$CODEX_THREAD_ID" in that session.
+
+After successful provisioning, print the absolute receipt.txt path from the setup output. The private sibling setup directory retains repository revisions and the launch command across sessions.
