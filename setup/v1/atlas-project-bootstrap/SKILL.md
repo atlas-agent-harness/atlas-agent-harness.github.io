@@ -28,7 +28,7 @@ Clone these two private HTTPS origins into a fresh temporary tools directory. Ch
 | Checkout | Origin | Commit |
 |---|---|---|
 | harness | https://github.com/atlas-agent-harness/harness.git | 46ff64dfdf9bcb39d737537d96b6a9cd89023f32 |
-| design | https://github.com/atlas-agent-harness/harness-design.git | 380f43fbf9c74112ff8dcebbc5b38bbadb9bd006 |
+| design | https://github.com/atlas-agent-harness/harness-design.git | e78b70bf05a648123a809bf6fc25c722410efb15 |
 
 Use authenticated Git HTTPS clones so the harness origin recorded in the workspace is portable. For existing workspace checkout skip these bootstrap tools and use the controller pinned by that workspace.
 
