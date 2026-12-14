@@ -9,13 +9,15 @@ If the user has not identified the project, your entire first reply is:
 
 > What project would you like to set up with Atlas?
 
-End the turn and wait. Use the user's words to identify the project. Never infer its name from the current directory. If the project is already clear, start with the next missing choice.
+Once the project and owners are known, produce the entire proposed change list in the next substantive reply. If asked to echo back all creations or changes, show the plan immediately. Reuse earlier answers. Ask a single question only when you cannot present a useful proposal; otherwise state the assumption inside the proposal. If the owner is missing, propose the authenticated GitHub owner when appropriate.
 
-During discovery, send only one short question per turn. Wait for the answer before choosing the next question. Skip every detail the user has already supplied, including details volunteered in response to a different question. Omit preambles, process explanations, tables and questionnaires during discovery.
+For new project P, propose P-ws, P-knowledge-ws and P-telemetry-ws in the workspace organization, and P in the product organization. Avoid doubling an existing workspace suffix. Preserve explicit slugs, existing workspaces and journaled destinations. Default the local root to the operator's absolute home directory plus the project name unless another directory is specified.
 
-Track the following privately as the conversation progresses. Establish the workspace destination and its full GitHub slug. For each product, resolve whether to create or attach it, its OWNER/NAME and its checkout under repos/. Use the repo name for the checkout unless it collides or the user requests another name. Resolve each repo owner independently. The proposed private wiki and telemetry defaults are the full workspace slug with -knowledge and -telemetry appended. Show defaults in the destination summary so the user can change them. Keep role slugs distinct. Resolve ambiguous identity or recovery choices one at a time when relevant. Include shared engineering knowledge when requested.
+Use read-only local and GitHub checks to resolve create versus attach before approval when possible. Propose attaching a readable existing product or creating a private product at a new destination. Show permissions errors and ambiguous 404s as uncertainty. If actual identity or action differs at execution, pause before making that change. Never commandeer an existing workspace or repurpose its journal.
 
-Once the destinations are known, show one combined summary with the absolute workspace path, each full OWNER/NAME, its create or attach action, visibility for new repos, and local checkout paths. For setup, finish with “Should I proceed with these destinations?” and wait for explicit approval of that summary. If a destination changes, show the revised summary and wait again. For a preview request, stop after the summary. Only begin provisioning or attaching after approval, then verify the workspace as described below.
+Print one approval sheet: each repository's role, create/attach action, privacy for creations, complete HTTPS URL and absolute checkout path. Include the controller and journal paths, temporary tool checkouts, local init, component pins, commits/pushes, doctor and the fresh recursive clone. A single approval covers the stated actions. For preview only, stop after the sheet. Use exactly the approved arguments when resuming.
+
+VPS output contract: show URLs literally and full absolute paths as copyable text. Do not hide destinations behind Markdown links or give relative-only paths, including in the completion report. Show each actual revision, a paste-ready launch command and whether live prompt capture has been demonstrated.
 
 ## Prepare the host
 
@@ -25,8 +27,8 @@ Clone these two private HTTPS origins into a fresh temporary tools directory. Ch
 
 | Checkout | Origin | Commit |
 |---|---|---|
-| harness | https://github.com/atlas-agent-harness/harness.git | c0b3c072f25e52884e98db489b1decb844256571 |
-| design | https://github.com/atlas-agent-harness/harness-design.git | 1c2e008f733110cedad666bd35a190a45eeb9f22 |
+| harness | https://github.com/atlas-agent-harness/harness.git | 46ff64dfdf9bcb39d737537d96b6a9cd89023f32 |
+| design | https://github.com/atlas-agent-harness/harness-design.git | 380f43fbf9c74112ff8dcebbc5b38bbadb9bd006 |
 
 Use authenticated Git HTTPS clones so the harness origin recorded in the workspace is portable. For existing workspace checkout skip these bootstrap tools and use the controller pinned by that workspace.
 
@@ -38,6 +40,9 @@ Set tools, root_slug, workspace, wiki_slug and telemetry_slug from the resolved 
 mk="$tools/design/plugins/atlas-setup/bin/mk"
 args=(project "$root_slug" --directory "$workspace" --harness "$tools/harness"
       --knowledge-repo "$wiki_slug" --telemetry-repo "$telemetry_slug")
+# Append one flag per proposed product before preview; examples:
+# args+=(--create-product "$new_product_slug")
+# args+=(--attach-product "$existing_product_slug")
 "$mk" "${args[@]}" --plan
 ```
 
@@ -45,10 +50,8 @@ Include the product repo actions in the preview. Stop here for preview requests.
 
 For an existing workspace, clone the specified root recursively into its chosen directory. For an existing checkout, verify its origin then run git submodule update --init --recursive with local edits preserved. From the root run tools/code-harness-v2/atlas-harness telemetry attach and doctor. Only add components requested by the operator.
 
-## Attach products and publish pins
+## Verify the published workspace
 
-For each new product verify the destination is available, then run gh repo create "$product_slug" --private --add-readme. The seed commit gives the workspace a fetchable revision. For an existing product verify its exact full_name and clone_url with gh api "repos/$product_slug". An existing empty repo needs an authorized initial commit before it can be pinned. Record successful creations and URLs as you go. On retry verify the recorded repo ID and origin before reuse; ask about an unexpected collision. Never overwrite an existing directory. Clone the verified HTTPS origin into "$workspace/repos/$checkout_name". If already cloned, check its origin and working state. Preserve each product's own history.
-
-From the workspace root run tools/code-harness-v2/atlas-harness init . to register the components. If shared knowledge was requested, follow the pinned harness README's shared knowledge setup using the agreed origin and revision. Review git diff --cached --submodule and git status. Commit and push the intended workspace pins once their exact component commits can be fetched. Preserve unrelated edits. Run tools/code-harness-v2/atlas-harness doctor.
+For new workspaces the product flags seed or attach the products and publish the pins with the workspace. Do not create the same products a second time. For an existing workspace with an explicitly approved additional product, preserve local edits, verify its origin, register the new checkout, inspect the staged pin and publish that change independently.
 
 Verify publication by recursively cloning the workspace root into a fresh temp directory, running telemetry attach and doctor there, and comparing component pins and origins. Report actual paths, repos, published revisions, and any failed steps. For daily work launch tools/code-harness-v2/atlas-harness agent in the original workspace. Have the operator review the hook in /hooks and submit a prompt before verifying live capture with doctor --session "$CODEX_THREAD_ID" in that session.
