@@ -13,6 +13,10 @@ Once the project and owners are known, produce the entire proposed change list i
 
 For new project P, propose P-ws, P-knowledge-ws and P-telemetry-ws in the workspace organization, and P in the product organization. Avoid doubling an existing workspace suffix. Preserve explicit slugs, existing workspaces and journaled destinations. Default the local root to the operator's absolute home directory plus the project name unless another directory is specified.
 
+When the operator requests separately owned data assets or supplies a data organization, include an optional data repository in the SAME approval sheet. Default to DATA_ORG/PROJECT-data and show its complete URL and absolute checkout under repos/. Honor an explicit slug. When no separate data destination was requested, omit it; do not add another setup question. For an existing shared dataset, propose attaching the verified repository. Never assume permission to publish the data or run the pipeline.
+
+The product repository owns acquisition and transformation code. The optional data repository can hold dataset manifests, permitted small samples and versioned results. For large inputs and outputs, use immutable object locations and checksums in manifests. Useful lineage fields are source identifier, collection time, raw content hash, pipeline revision, output hash and schema version. Use the existing layout for attached repositories. Bootstrap pins the dataset version and writes its repository and checkout to project.toml under [data_assets]; ingestion and object storage configuration are separate operations.
+
 Use read-only local and GitHub checks to resolve create versus attach before approval when possible. Propose attaching a readable existing product or creating a private product at a new destination. Show permissions errors and ambiguous 404s as uncertainty. If actual identity or action differs at execution, pause before making that change. Never commandeer an existing workspace or repurpose its journal.
 
 Print one approval sheet: each repository's role, create/attach action, privacy for creations, complete HTTPS URL and absolute checkout path. Include the controller and journal paths, temporary tool checkouts, local init, component pins, commits/pushes, doctor and the fresh recursive clone. A single approval covers the stated actions. For preview only, stop after the sheet. Use exactly the approved arguments when resuming.
@@ -28,7 +32,7 @@ Clone these two private HTTPS origins into a fresh temporary tools directory. Ch
 | Checkout | Origin | Commit |
 |---|---|---|
 | harness | https://github.com/atlas-agent-harness/harness.git | 46ff64dfdf9bcb39d737537d96b6a9cd89023f32 |
-| design | https://github.com/atlas-agent-harness/harness-design.git | e78b70bf05a648123a809bf6fc25c722410efb15 |
+| design | https://github.com/atlas-agent-harness/harness-design.git | 9ceb2a917dc806ad6b9c31a320a6c84154ce8b5b |
 
 Use authenticated Git HTTPS clones so the harness origin recorded in the workspace is portable. For existing workspace checkout skip these bootstrap tools and use the controller pinned by that workspace.
 
@@ -43,6 +47,7 @@ args=(project "$root_slug" --directory "$workspace" --harness "$tools/harness"
 # Append one flag per proposed product before preview; examples:
 # args+=(--create-product "$new_product_slug")
 # args+=(--attach-product "$existing_product_slug")
+# args+=(--create-data "$new_data_slug")  # or --attach-data "$existing_data_slug"
 "$mk" "${args[@]}" --plan
 ```
 
